@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>המורה שלך לשיעורים פרטיים</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      background-color: #fefefe;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #36d1dc, #5b86e5);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    #schedule {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+    .day {
+      background: #e0f7fa;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .slot {
+      margin-top: 5px;
+      padding: 5px;
+      border-radius: 6px;
+      background: #fff3cd;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .slot:hover {
+      background: #ffe082;
+    }
+    .selected {
+      background: #81c784 !important;
+      color: white;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+    input, textarea, button {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button {
+      background: #5b86e5;
+      color: white;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #36d1dc;
+    }
+    footer {
+      background: #5b86e5;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>המורה שלך לשיעורים פרטיים</h1>
+    <nav>
+      <a href="#home">בית</a>
+      <a href="#about">אודות</a>
+      <a href="#booking">תיאום שיעור</a>
+      <a href="#contact">צור קשר</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h2>ברוכים הבאים!</h2>
+    <p>אני מורה פרטי עם ניסיון של שנים בהוראה פרטנית וממוקדת לכל תלמיד. כאן תוכלו ללמוד בצורה קלה, מהנה ומותאמת אישית.</p>
+  </section>
+
+  <section id="about">
+    <h2>אודות</h2>
+    <p>שמי דניאל, ואני מורה פרטי למתמטיקה ואנגלית. אני מאמין שכל תלמיד יכול להצליח אם הוא מקבל את ההכוונה הנכונה. באתר זה תוכלו להזמין שיעור, לקרוא על שיטות ההוראה שלי וליצור קשר ישיר.</p>
+  </section>
+
+  <section id="booking">
+    <h2>תיאום שיעור</h2>
+    <div id="schedule">
+      <div class="day"><strong>ראשון</strong><div class="slot">16:00</div><div class="slot">17:00</div></div>
+      <div class="day"><strong>שני</strong><div class="slot">15:00</div><div class="slot">17:00</div></div>
+      <div class="day"><strong>שלישי</strong><div class="slot">16:00</div><div class="slot">18:00</div></div>
+      <div class="day"><strong>רביעי</strong><div class="slot">15:00</div><div class="slot">17:00</div></div>
+      <div class="day"><strong>חמישי</strong><div class="slot">16:00</div><div class="slot">18:00</div></div>
+    </div>
+    <form id="bookingForm">
+      <input type="text" id="studentName" placeholder="שם התלמיד" required>
+      <input type="email" id="studentEmail" placeholder="אימייל" required>
+      <button type="submit">שלח בקשה לשיעור</button>
+    </form>
+  </section>
+
+  <section id="contact">
+    <h2>צור קשר</h2>
+    <form>
+      <input type="text" placeholder="שם מלא" required>
+      <input type="email" placeholder="אימייל" required>
+      <textarea placeholder="הודעה" rows="4" required></textarea>
+      <button type="submit">שלח</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 המורה שלך לשיעורים פרטיים | כל הזכויות שמורות</p>
+  </footer>
+
+  <script>
+    // סימון שעה שנבחרה
+    document.querySelectorAll('.slot').forEach(slot => {
+      slot.addEventListener('click', () => {
+        document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+        slot.classList.add('selected');
+      });
+    });
+
+    // טיפול בטופס תיאום
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value;
+      alert(`תודה ${name}! בקשתך לשיעור נשלחה בהצלחה.`);
+      e.target.reset();
+      document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+    });
+  </script>
+
+</body>
+</html>
